@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Người dùng & Vai trò</h2>
+
+<div class="table-responsive mt-3">
+  <table class="table table-bordered align-middle bg-white">
+    <thead class="table-light">
+      <tr>
+        <th style="width:80px">ID</th>
+        <th>Email</th>
+        <th>Roles</th>
+        <th style="width:320px">Thêm role</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.email }}</td>
+        <td>
+          {% if u.roles and u.roles|length > 0 %}
+            {{ u.roles|join(", ") }}
+          {% else %}
+            <span class="text-muted">Chưa có</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('web.users_add_role') }}" class="d-flex gap-2">
+            <input type="hidden" name="user_id" value="{{ u.id }}">
+            <input type="text" name="role" class="form-control" placeholder="vd: admin, user" required>
+            <button class="btn btn-primary">Gán</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="text-muted">* Chỉ admin mới xem trang này. Thử gán role <code>admin</code> cho tài khoản khác.</p>
+{% endblock %}

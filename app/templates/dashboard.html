@@ -1,0 +1,6 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Xin chào, {{ user.email }}</h2>
+<p>Vai trò: {{ user.roles | join(', ') }}</p>
+<a href="{{ url_for('web.logout') }}" class="btn btn-danger mt-3">Đăng xuất</a>
+{% endblock %}

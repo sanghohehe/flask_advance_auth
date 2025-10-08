@@ -1,0 +1,29 @@
+### Register
+POST http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "secret123"
+}
+
+### Login
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### Me (paste access token)
+GET http://localhost:5000/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc1OTg1NTgyOCwianRpIjoiOWMyZmQ0YTgtYTA1Ny00YTQwLWI3ZjYtYjhhYTc5ZmNhNzgyIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NTk4NTU4MjgsImNzcmYiOiJhMDA5OWFkZS1mNDAzLTRmOGItOTBlMy1jMGVkOWY1YjViMjAiLCJleHAiOjE3NTk4NTk0Mjh9.LAM7Rxit6R4WUx8n74xtBecUzy4HZR_sfhpiAnJu4VQ
+
+### List users (admin only)
+GET http://localhost:5000/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc1OTg1NTgyOCwianRpIjoiOWMyZmQ0YTgtYTA1Ny00YTQwLWI3ZjYtYjhhYTc5ZmNhNzgyIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NTk4NTU4MjgsImNzcmYiOiJhMDA5OWFkZS1mNDAzLTRmOGItOTBlMy1jMGVkOWY1YjViMjAiLCJleHAiOjE3NTk4NTk0Mjh9.LAM7Rxit6R4WUx8n74xtBecUzy4HZR_sfhpiAnJu4VQ
+
+### Stats (cached + rate-limited 5/min)
+GET http://localhost:5000/users/stats
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc1OTg1NTgyOCwianRpIjoiOWMyZmQ0YTgtYTA1Ny00YTQwLWI3ZjYtYjhhYTc5ZmNhNzgyIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NTk4NTU4MjgsImNzcmYiOiJhMDA5OWFkZS1mNDAzLTRmOGItOTBlMy1jMGVkOWY1YjViMjAiLCJleHAiOjE3NTk4NTk0Mjh9.LAM7Rxit6R4WUx8n74xtBecUzy4HZR_sfhpiAnJu4VQ
